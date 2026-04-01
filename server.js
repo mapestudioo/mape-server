@@ -226,3 +226,62 @@ app.get('/api/dashboard', async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`Mapê Bridge · porta ${PORT}`));
+const portalRoutes = require('./portal-routes');
+app.use('/api/portal', portalRoutes);
+```
+
+Clica em **"Commit changes"**
+
+**Passo 4 — O Render atualiza sozinho**
+Assim que você salvar no GitHub, o Render detecta a mudança e faz o deploy automaticamente. Aguarda 2-3 minutos.
+
+**Passo 5 — Pegue o URL do seu Render**
+Acessa render.com → loga → clica no serviço `mape-server`
+O URL aparece no topo, algo como `https://mape-server-xxxx.onrender.com`
+**Copia esse URL** — vai precisar no próximo passo.
+
+---
+
+## PARTE 2 — Configurar e subir o portal (Netlify)
+
+**Passo 6 — Abra o arquivo portal**
+Abre o arquivo `mape-aprovacao-clickup.html` em qualquer editor de texto (Bloco de Notas no Windows, TextEdit no Mac)
+
+**Passo 7 — Substitua o URL do proxy**
+Usa Ctrl+F (ou Cmd+F no Mac) pra encontrar:
+```
+https://SEU-PROXY.onrender.com
+```
+Substitui pelo URL real que você copiou no Passo 5.
+Salva o arquivo.
+
+**Passo 8 — Suba no Netlify**
+Acessa netlify.com → loga
+Clica em **"Add new site" → "Deploy manually"**
+Arrasta o arquivo `mape-aprovacao-clickup.html`
+
+**Passo 9 — Configure o nome do site**
+Depois de subir, vai em **"Site configuration" → "Change site name"**
+Coloca `aprovacao-mape`
+O portal vai ficar em: `https://aprovacao-mape.netlify.app`
+
+---
+
+## PARTE 3 — Configurar o Cloudinary (para uploads de imagem/vídeo)
+
+**Passo 10 — Crie a conta**
+Acessa cloudinary.com → cria conta gratuita
+
+**Passo 11 — Crie um Upload Preset**
+Dentro do painel do Cloudinary:
+Vai em **Settings → Upload → Upload presets**
+Clica em **"Add upload preset"**
+Muda o modo para **"Unsigned"**
+Salva e copia o nome do preset e o **Cloud name** (aparece no topo do painel)
+
+**Passo 12 — Coloque as credenciais no portal**
+Abre o arquivo HTML novamente no editor de texto
+Encontra e substitui:
+```
+var CLOUDINARY_CLOUD = 'SEU_CLOUD';
+var CLOUDINARY_PRESET = 'SEU_PRESET';
